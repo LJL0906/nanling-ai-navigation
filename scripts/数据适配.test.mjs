@@ -10,12 +10,12 @@ const legacy = JSON.parse(readFileSync(new URL('../src/data/sites.json', import.
 const result = adaptNavigation(raw, legacy);
 const allSites = result.categories.flatMap((category) => category.sites);
 
-test('18个分类及2400个站点全量接入，未验证记录不丢失', () => {
+test('18个分类及2401个站点全量接入，未验证记录不丢失', () => {
   assert.equal(result.categories.length, 18);
-  assert.equal(result.siteCount, 2400);
+  assert.equal(result.siteCount, 2401);
   assert.equal(allSites.length, raw.sites.length);
   assert.equal(new Set(allSites.map((site) => site.id)).size, raw.sites.length);
-  assert.equal(allSites.filter((site) => site.verification.status === 'unverified').length, 2400);
+  assert.equal(allSites.filter((site) => site.verification.status === 'unverified').length, 2401);
   for (const category of result.categories) {
     const source = raw.categories.find((item) => item.id === category.id);
     assert.equal(category.sites.length, source.count);
